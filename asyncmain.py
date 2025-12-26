@@ -14,14 +14,6 @@ db = databases.Database("postgresql+asyncpg://postgres:12345@localhost/fastapi_s
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await db.connect()
-    await db.execute("""
-        CREATE TABLE IF NOT EXISTS async_users (
-            id SERIAL PRIMARY KEY,
-            name VARCHAR(100),
-            email VARCHAR(100),
-            age INTEGER
-        )
-    """)
     yield
     await db.disconnect()
 
